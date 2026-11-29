@@ -1,5 +1,7 @@
 # bdkit 🇧🇩
 
+**English** · [বাংলা](README.bn.md)
+
 [![CI](https://github.com/mominbot999/bdkit/actions/workflows/ci.yml/badge.svg)](https://github.com/mominbot999/bdkit/actions/workflows/ci.yml)
 ![zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 ![license](https://img.shields.io/badge/license-MIT-blue)
