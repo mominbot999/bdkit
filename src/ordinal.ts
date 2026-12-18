@@ -1,7 +1,7 @@
 import { toBanglaDigits } from "./digits.js";
 import { numberToWords } from "./words.js";
 
-const ORDINAL_WORDS = ["", "প্রথম", "দ্বিতীয়", "তৃতীয়", "চতুর্থ", "পঞ্চম", "ষষ্ঠ", "সপ্তম", "অষ্টম", "নবম", "দশম"];
+const ORDINAL_WORDS = ["", "প্রথম", "দ্বিতীয়", "তৃতীয়", "চতুর্থ", "পঞ্চম", "ষষ্ঠ", "সপ্তম", "অষ্টম", "নবম", "দশম", "একাদশ", "দ্বাদশ", "ত্রয়োদশ", "চতুর্দশ", "পঞ্চদশ", "ষোড়শ", "সপ্তদশ", "অষ্টাদশ", "ঊনবিংশ", "বিংশ"];
 const ORDINAL_SUFFIX = ["", "ম", "য়", "য়", "র্থ", "ম", "ষ্ঠ", "ম", "ম", "ম", "ম"];
 
 function checkPositive(n: number) {
@@ -15,7 +15,7 @@ function checkPositive(n: number) {
  */
 export function toBanglaOrdinal(n: number, opts: { words?: boolean } = {}): string {
   checkPositive(n);
-  if (opts.words) return n <= 10 ? ORDINAL_WORDS[n] : numberToWords(n) + "তম";
+  if (opts.words) return n < ORDINAL_WORDS.length ? ORDINAL_WORDS[n] : numberToWords(n) + "তম";
   return toBanglaDigits(n) + (n <= 10 ? ORDINAL_SUFFIX[n] : "তম");
 }
 

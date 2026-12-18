@@ -43,6 +43,21 @@ test("ordinals", () => {
   assert.throws(() => toBanglaOrdinal(0));
 });
 
+test("traditional ordinal words from 11 to 20", () => {
+  const expected = [
+    "একাদশ", "দ্বাদশ", "ত্রয়োদশ", "চতুর্দশ", "পঞ্চদশ",
+    "ষোড়শ", "সপ্তদশ", "অষ্টাদশ", "ঊনবিংশ", "বিংশ",
+  ];
+  for (const [offset, word] of expected.entries()) {
+    const n = offset + 11;
+    assert.equal(toBanglaOrdinal(n, { words: true }), word, `ordinal ${n}`);
+  }
+  assert.equal(toBanglaOrdinal(10, { words: true }), "দশম");
+  assert.equal(toBanglaOrdinal(21, { words: true }), "একুশতম");
+  assert.equal(toBanglaOrdinal(11), "১১তম");
+  assert.equal(toBanglaOrdinal(20), "২০তম");
+});
+
 test("day ordinals (১লা, ২রা ...)", () => {
   const expected = { 1: "১লা", 2: "২রা", 3: "৩রা", 4: "৪ঠা", 5: "৫ই", 18: "১৮ই", 19: "১৯শে", 21: "২১শে", 31: "৩১শে" };
   for (const [d, s] of Object.entries(expected)) assert.equal(toBanglaDayOrdinal(Number(d)), s);
