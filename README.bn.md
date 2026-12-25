@@ -112,12 +112,15 @@ wordsToNumber("One Lakh Twenty-Five Thousand");   // 125000
 ### ক্রমবাচক সংখ্যা ও সময়
 
 ```js
-import { toBanglaOrdinal, toBanglaDayOrdinal, timeAgo } from "bdkit";
+import { toBanglaOrdinal, toBanglaDayOrdinal, timeAgo, formatBanglaTime } from "bdkit";
 
 toBanglaOrdinal(4);                    // "৪র্থ"
 toBanglaOrdinal(2, { words: true });   // "দ্বিতীয়"
 toBanglaDayOrdinal(21);                // "২১শে"  (২১শে ফেব্রুয়ারি)
 toBanglaDayOrdinal(1);                 // "১লা"
+const date = new Date(2026, 3, 14, 10, 30);
+formatBanglaTime(date);                     // "সকাল ১০টা ৩০ মিনিট"
+formatBanglaTime(date, { digits: "en" });   // "সকাল 10টা 30 মিনিট"
 timeAgo(Date.now() - 5 * 60 * 1000);   // "৫ মিনিট আগে"
 ```
 
@@ -157,6 +160,7 @@ isValidPostcode("৭০০০");          // true
 | `toBanglaDate(date)` / `fromBanglaDate(y, m, d)` / `formatBanglaDate(date, opts)` | বাংলা বর্ষপঞ্জি |
 | `wordsToNumber(text, { bigint? })` | বাংলা/ইংরেজি কথায় লেখা সংখ্যা → অঙ্কে সংখ্যা |
 | `toBanglaOrdinal(n, { words? })` / `toBanglaDayOrdinal(day)` | ক্রমবাচক সংখ্যা |
+| `formatBanglaTime(date, { digits? })` | ১২ ঘণ্টার ঘড়িতে বাংলায় স্থানীয় সময় |
 | `timeAgo(date, { now?, digits? })` | বাংলায় আপেক্ষিক সময় |
 | `DIVISIONS` / `DISTRICTS` / `getDistrict` / `getDivision` / `getDistrictsByDivision` | প্রশাসনিক এলাকা |
 | `parsePlate` / `isValidPlate` / `formatPlate` | গাড়ির নিবন্ধন নম্বর |
