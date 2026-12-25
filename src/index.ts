@@ -21,6 +21,7 @@ export {
 export type { BanglaDate, CalendarNameOptions } from "./calendar.js";
 export { wordsToNumber } from "./parse-words.js";
 export { toBanglaOrdinal, toBanglaDayOrdinal } from "./ordinal.js";
+export { formatBanglaTime } from "./time.js";
 export { timeAgo } from "./time-ago.js";
 export { isValidNIDFormat, isValidPostcode } from "./ids.js";
 export { parsePlate, isValidPlate, formatPlate } from "./plate.js";

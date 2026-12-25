@@ -116,14 +116,22 @@ wordsToNumber("One Lakh Twenty-Five Thousand");   // 125000
 ### Ordinals & time
 
 ```js
-import { toBanglaOrdinal, toBanglaDayOrdinal, timeAgo } from "bdkit";
+import { toBanglaOrdinal, toBanglaDayOrdinal, timeAgo, formatBanglaTime } from "bdkit";
 
 toBanglaOrdinal(4);                    // "৪র্থ"
 toBanglaOrdinal(2, { words: true });   // "দ্বিতীয়"
 toBanglaDayOrdinal(21);                // "২১শে"  (২১শে ফেব্রুয়ারি)
 toBanglaDayOrdinal(1);                 // "১লা"
+const date = new Date(2026, 3, 14, 10, 30);
+formatBanglaTime(date);                     // "সকাল ১০টা ৩০ মিনিট"
+formatBanglaTime(date, { digits: "en" });   // "সকাল 10টা 30 মিনিট"
 timeAgo(Date.now() - 5 * 60 * 1000);   // "৫ মিনিট আগে"
 ```
+
+`formatBanglaTime` uses the local time of the supplied Date and omits seconds.
+The [Bengali day periods](https://github.com/unicode-org/cldr/blob/main/common/supplemental/dayPeriods.xml) start at
+04:00 (ভোর), 06:00 (সকাল), 12:00 (দুপুর), 16:00 (বিকাল), 18:00 (সন্ধ্যা) and 20:00 (রাত).
+An invalid Date throws a RangeError.
 
 ### Divisions & districts
 
@@ -162,6 +170,7 @@ isValidPostcode("৭০০০");          // true
 | `banglaMonthName(i, { lang? })` / `banglaWeekdayName(i, { lang? })` | Month / weekday names in Bangla or English |
 | `wordsToNumber(text, { bigint? })` | Bangla/English number words → number |
 | `toBanglaOrdinal(n, { words? })` / `toBanglaDayOrdinal(day)` | Ordinals |
+| `formatBanglaTime(date, { digits? })` | Local time in Bangla (12-hour clock) |
 | `timeAgo(date, { now?, digits? })` | Relative time in Bangla |
 | `DIVISIONS` / `DISTRICTS` / `getDistrict` / `getDivision` / `getDistrictsByDivision` | Administrative areas |
 | `parsePlate` / `isValidPlate` / `formatPlate` | Vehicle registration plates |
